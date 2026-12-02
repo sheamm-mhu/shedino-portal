@@ -828,3 +828,34 @@ dialog.lb img{max-height:90vh;max-height:90dvh}
   body.nav-lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.nav,.nav.open,.nav-backdrop,.nav-backdrop.show{transition:none!important}}
+
+/* ===== Teks judul dan bilah di tengah (desktop, v15) ===== */
+.nav-acct{display:contents}
+/* Header: merek di kiri, menu di tengah, akun/Masuk di kanan (layar lebar; di bawah itu menu tetap rapat di kanan agar muat) */
+@media (min-width:1280px){
+  .top .wrap{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center}
+  .top .wrap>.brand{justify-self:start}
+  .nav{display:contents}
+  #nav-links{display:flex!important;align-items:center;gap:.25rem;justify-self:center}
+  .nav-acct{display:flex;align-items:center;gap:.25rem;justify-self:end}
+}
+@media (min-width:901px){
+  /* Hero beranda: judul, kalimat, kolom cari, dan contoh pencarian di tengah */
+  .hero .wrap{justify-items:center;text-align:center}
+  .hero h1{max-width:none;margin-inline:auto}
+  .hero .lead{margin-inline:auto}
+  .hero .search{margin-inline:auto;width:min(700px,100%)}
+  .hero .quick{justify-content:center}
+  /* Judul bagian dan judul halaman */
+  .sec-head{justify-content:center;text-align:center}
+  .sec-head p{margin-inline:auto}
+  .sec-head .acts{justify-content:center;width:100%}
+  .page-head .wrap{text-align:center}
+  .page-head p{margin-inline:auto}
+  /* FAQ: daftar tanya-jawab dibatasi agar nyaman dibaca */
+  #faq-list{max-width:1000px;margin-inline:auto}
+}
+@media (min-width:1200px){
+  .sec-head{position:relative}
+  .sec-head .acts{position:absolute;right:0;bottom:0;width:auto}
+}

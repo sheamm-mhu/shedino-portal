@@ -327,9 +327,11 @@
         <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
         <nav class="nav" id="nav" aria-label="Navigasi utama">
           <span id="nav-links" style="display:contents">${navHTML()}</span>
-          <span class="who" id="who" hidden></span>
-          <a href="admin.html" id="admin-link" hidden>Admin</a>
-          <a href="masuk.html" class="login" id="auth-link">Masuk</a>
+          <span class="nav-acct">
+            <span class="who" id="who" hidden></span>
+            <a href="admin.html" id="admin-link" hidden>Admin</a>
+            <a href="masuk.html" class="login" id="auth-link">Masuk</a>
+          </span>
         </nav></div>`;
       const burger = $("#burger"), nav = $("#nav");
       /* Menu ponsel = panel di sisi kanan: tombol Tutup, latar gelap, Esc, dan kunci gulir halaman */
