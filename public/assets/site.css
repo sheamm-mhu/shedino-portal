@@ -859,3 +859,38 @@ dialog.lb img{max-height:90vh;max-height:90dvh}
   .sec-head{position:relative}
   .sec-head .acts{position:absolute;right:0;bottom:0;width:auto}
 }
+
+/* ===== Bagian Tentang (v16): judul dua warna, paragraf rata kiri-kanan, empat pilar berikon bulat merah ===== */
+.about-h{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800;line-height:1.12;margin:0 0 1.2rem;text-align:left}
+.about-h .hl{display:block;color:var(--data-blue)}
+.about-top .about-p{text-align:justify;hyphens:auto;max-width:none;margin:0 0 1rem;color:var(--slate)}
+.about-p .nm{font-weight:700;color:#64748B}
+.about-p .hl-in{color:var(--data-blue)}
+.pillars{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.pillar{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 1rem;align-items:start;background:none;border:0;border-radius:0;padding:0}
+.pillar .ib{width:46px;height:46px;border-radius:50%;background:var(--data-gray);color:#fff;border:0;margin:0;box-shadow:0 3px 8px rgba(15,23,42,.18)}
+.pillar:nth-child(4n+1) .ib{background:var(--data-blue)}
+.pillar:nth-child(4n+2) .ib{background:var(--data-teal)}
+.pillar:nth-child(4n+3) .ib{background:var(--data-cyan)}
+.pillar:nth-child(4n+4) .ib{background:var(--data-amber)}
+.pillar h3{font-size:1.15rem;font-weight:700;margin:.15rem 0 .3rem}
+.pillar p{text-align:justify;hyphens:auto;font-size:.97rem}
+@media (min-width:1001px){
+  .about-top{grid-template-columns:minmax(0,640px) minmax(0,480px);justify-content:center;gap:clamp(2rem,6vw,6rem);align-items:center}
+}
+
+/* ===== FAQ (v17): judul bergaris bawah, tiap pertanyaan berupa kartu dengan tombol panah bulat ===== */
+.faq-head{justify-content:center;text-align:center;margin-bottom:2.2rem}
+.faq-title{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin:0}
+.faq-title span{display:inline-block;padding-bottom:.45rem;border-bottom:4px solid var(--data-blue)}
+#faq-list{display:grid;gap:.9rem;max-width:920px;margin-inline:auto}
+#faq-list details{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px rgba(15,23,42,.05);overflow:hidden;transition:box-shadow .2s,border-color .2s}
+#faq-list details:hover{box-shadow:0 6px 18px rgba(15,23,42,.09)}
+#faq-list details[open]{border-color:#BFDBFE}
+#faq-list summary{padding:1.15rem 1.4rem;font-weight:700;color:var(--ink);gap:1.2rem}
+#faq-list summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;transform:none;
+  background:#DBEAFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") center/18px no-repeat;
+  transition:transform .25s ease,background-color .2s}
+#faq-list details[open] summary::after{transform:rotate(180deg);background-color:#BFDBFE}
+#faq-list details p{padding:0 1.4rem 1.3rem;max-width:none;text-align:justify}
+@media (prefers-reduced-motion:reduce){#faq-list summary::after{transition:none}}

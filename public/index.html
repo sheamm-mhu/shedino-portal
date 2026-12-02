@@ -171,21 +171,21 @@
 <section class="sec" id="tentang" aria-labelledby="h-tentang">
   <div class="wrap">
     <div class="about-top">
-      <div>
-        <h2 id="h-tentang" style="font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800">Tentang <span data-bind="name"></span></h2>
-        <p id="about-p1"></p>
-        <p id="about-p2"></p>
+      <div class="about-text">
+        <h2 id="h-tentang" class="about-h">Safety, Health &amp; Environment <span class="hl" id="about-h2">Digital Information</span></h2>
+        <p id="about-p1" class="about-p"></p>
+        <p id="about-p2" class="about-p"></p>
+        <div class="pillars" id="pillars"></div>
       </div>
       <div class="hero-img" id="team"></div>
     </div>
-    <div class="pillars" id="pillars"></div>
   </div>
 </section>
 
 <!-- FAQ -->
 <section class="sec alt" id="faq" aria-labelledby="h-faq">
   <div class="wrap">
-    <div class="sec-head"><div><h2 id="h-faq">Pertanyaan yang sering diajukan</h2></div></div>
+    <div class="sec-head faq-head"><div><h2 id="h-faq" class="faq-title"><span>Pertanyaan Populer (FAQ)</span></h2></div></div>
     <div id="faq-list"></div>
   </div>
 </section>
@@ -272,12 +272,22 @@
   $("#judul").textContent = tx(C.heroTitle);
   $("#hero-lead").textContent = tx(C.heroLead);
   $("#svc-intro").textContent = tx(C.servicesIntro);
-  $("#about-p1").textContent = tx(C.aboutP1);
-  $("#about-p2").textContent = tx(C.aboutP2);
+  /* Bagian Tentang: nama dicetak tebal dan kepanjangannya berwarna merah (hanya kemunculan pertama) */
+  const tagRest = tx(C.tagline).replace(/^SHE\s+/i, "") || tx(C.name);
+  $("#about-h2").textContent = tagRest;
+  const aboutRich = (el, text) => {
+    let s = esc(text);
+    const mark = (needle, cls, tag) => { const n = esc(needle); const i = n ? s.indexOf(n) : -1; if (i >= 0) s = s.slice(0, i) + `<${tag} class="${cls}">${n}</${tag}>` + s.slice(i + n.length); };
+    mark("Safety, Health & Environment " + tagRest, "hl-in", "span");
+    mark(tx(C.name), "nm", "strong");
+    el.innerHTML = s; el.hidden = !text.trim();
+  };
+  aboutRich($("#about-p1"), tx(C.aboutP1));
+  aboutRich($("#about-p2"), tx(C.aboutP2));
   const PILLAR_ICONS = ["shield", "pulse", "leaf", "monitor"];
   $("#pillars").innerHTML = (C.pillars || []).map((p, i) => {
     const ic = PILLAR_ICONS[i % PILLAR_ICONS.length];
-    return `<div class="pillar"><span class="ib">${icon(I[ic])}</span><h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.text))}</p></div>`;
+    return `<div class="pillar"><span class="ib">${icon(I[ic])}</span><div><h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.text))}</p></div></div>`;
   }).join("");
   const waNum = String(C.whatsapp || "").replace(/\D/g, "");
   const hasWA = waNum.length >= 8;

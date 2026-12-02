@@ -26,13 +26,13 @@ window.CONFIG = {
   heroTitle: "Semua informasi SHE, satu pintu.",
   heroLead: "Cari layanan, prosedur, kabar, dan edukasi keselamatan, kesehatan, dan lingkungan tanpa perlu bertanya ke banyak orang.",
   servicesIntro: "Layanan, pengetahuan, dan analitik untuk mendukung pekerjaan yang aman. Layanan \"Perlu login\" hanya terbuka untuk akun yang sudah disetujui.",
-  aboutP1: "{nama} ({tagline}) adalah portal digital resmi Departemen SHE {perusahaan}. Portal ini dirancang untuk mewujudkan lingkungan kerja yang aman, sehat, dan ramah lingkungan dengan menyatukan layanan, pengetahuan, dan analitik dalam satu platform terpadu.",
-  aboutP2: "Dengan satu pintu informasi, koordinasi keselamatan, pemantauan kesehatan pekerja, dan pelestarian lingkungan menjadi lebih cepat, jelas, dan terdokumentasi.",
+  aboutP1: "{nama} atau Safety, Health & Environment Digital Information adalah portal digital resmi Departemen SHE {perusahaan} yang dirancang sebagai sistem untuk mewujudkan lingkungan kerja yang aman, sehat, dan ramah lingkungan. Melalui integrasi teknologi, {nama} mempermudah koordinasi keselamatan, pengawasan kesehatan pekerja, serta pelestarian lingkungan dalam satu platform terpadu.",
+  aboutP2: "",
   pillars: [
-    { title: "Keselamatan kerja", text: "Mengutamakan pencegahan kecelakaan dan perlindungan maksimal bagi setiap pekerja di lapangan." },
-    { title: "Kesehatan kerja", text: "Menjaga kesehatan fisik dan mental pekerja melalui pemeriksaan berkala dan lingkungan kerja yang bersih." },
-    { title: "Lingkungan", text: "Berkomitmen menjaga alam sekitar, mengelola limbah dengan baik, dan menggunakan sumber daya secara bijak." },
-    { title: "Informasi digital", text: "Layanan cepat seperti perizinan, pelaporan hazard, dan pencarian prosedur secara real-time untuk mendukung nihil kecelakaan." }
+    { title: "Keselamatan Kerja (Safety)", text: "Mengutamakan pencegahan kecelakaan kerja dan perlindungan maksimal bagi setiap pekerja di lapangan." },
+    { title: "Kesehatan Kerja (Health)", text: "Menjaga kesehatan fisik maupun mental pekerja melalui program kebugaran, pemeriksaan berkala, dan kebersihan kerja." },
+    { title: "Lingkungan Kerja (Environment)", text: "Berkomitmen pada pelestarian alam sekitar, manajemen limbah yang baik, dan penghematan sumber daya secara bijak." },
+    { title: "Informasi Digital (Digital Information)", text: "Menghadirkan layanan digital cepat seperti perizinan, pelaporan hazard, dan pencarian prosedur secara real-time guna mendukung zero accident." }
   ]
 };
 
