@@ -24,7 +24,7 @@ button,input,select{font:inherit;color:inherit}
 .top{background:var(--ink);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.35rem}
-.brand img{width:40px;height:40px;border-radius:50%;background:#fff}
+.brand img{width:40px;height:40px;border-radius:10px;background:#fff}
 .brand .tx{display:flex;flex-direction:column;line-height:1.05}
 .brand small{font-family:var(--body);font-weight:500;font-size:.72rem;color:#94A3B8;margin-top:.15rem}
 .top nav{display:flex;gap:.5rem;align-items:center}
@@ -48,7 +48,7 @@ button,input,select{font:inherit;color:inherit}
   repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.045) 47px 48px),
   repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.045) 47px 48px)}
 .auth-side>*{position:relative}
-.auth-side img{width:84px;height:84px;border-radius:50%;background:#fff;margin-bottom:1.6rem}
+.auth-side img{width:84px;height:84px;border-radius:16px;background:#fff;margin-bottom:1.6rem}
 .auth-side h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;max-width:14ch}
 .auth-side p{color:#CBD5E1;max-width:40ch;margin:1rem 0 0}
 .steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:.9rem;max-width:42ch}

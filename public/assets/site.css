@@ -28,7 +28,7 @@
   --data-teal:#0D9488;
   --data-cyan:#0891B2;
   --data-amber:#D97706;
-  --data-red:#B91C1C;
+  --data-red:#E11D48;
   --data-gray:#64748B;
   /* Teks & garis */
   --teal:#0F766E;
@@ -63,7 +63,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
 .brand-txt{display:flex;flex-direction:column;line-height:1.05}
 .brand-txt small{font-family:var(--body);font-weight:500;font-size:.72rem;letter-spacing:.01em;color:#94A3B8;margin-top:.15rem}
-.brand-mark{width:40px;height:40px;border-radius:50%;background:#fff}
+.brand-mark{width:40px;height:40px;border-radius:10px;background:#fff}
 .nav{display:flex;align-items:center;gap:.25rem}
 .nav a{text-decoration:none;padding:.5rem .8rem;border-radius:var(--r-md);font-weight:500;font-size:.98rem;color:#D8E3EE}
 .nav a:hover{background:rgba(255,255,255,.1);color:#fff}
@@ -241,7 +241,7 @@ dialog .row{display:flex;gap:.6rem;flex-wrap:wrap}
 /* ================= Tambahan v2 ================= */
 /* Kartu statistik */
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-.stat-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:1rem 1.1rem;text-align:left;font:inherit;display:flex;flex-direction:column;gap:.15rem;min-height:132px;color:var(--ink)}
+.stat-card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--data-gray);border-radius:var(--r-lg);padding:1rem 1.1rem;text-align:left;font:inherit;display:flex;flex-direction:column;gap:.15rem;min-height:132px;color:var(--ink)}
 button.stat-card{cursor:pointer}
 button.stat-card:hover{box-shadow:var(--shadow-1)}
 .stat-card .sl{font-weight:600;font-size:.98rem;color:var(--slate)}
@@ -249,6 +249,11 @@ button.stat-card:hover{box-shadow:var(--shadow-1)}
 .stat-card .sv small{font-family:var(--body);font-size:.9rem;font-weight:500;color:var(--slate);margin-left:.35rem;letter-spacing:0}
 .stat-card .sn{font-size:.86rem;color:var(--slate);margin-top:auto;display:flex;align-items:center;gap:.4rem}
 .stat-card .sn .ico{width:16px;height:16px}
+.stat-card.t-blue{border-left-color:var(--data-blue)}
+.stat-card.t-teal{border-left-color:var(--data-teal)}
+.stat-card.t-amber{border-left-color:var(--data-amber)}
+.stat-card.t-red{border-left-color:var(--data-red)}
+.stat-card.t-gray{border-left-color:var(--data-gray)}
 .stat-card.locked .sv{letter-spacing:.18em;color:#94A3B8}
 .sec.tight{padding:clamp(2.5rem,6vw,4rem) 0}
 .hint{color:var(--slate);font-size:.95rem;margin:.8rem 0 0}
@@ -353,7 +358,7 @@ footer .brand .brand-txt small{color:#94A3B8}
 .about-top{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .about-top p{color:var(--slate);max-width:56ch;margin:.8rem 0 0}
 .about-top .hero-img{aspect-ratio:4/3;border-radius:var(--r-lg);display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#1E293B,#0F172A);color:#CBD5E1;padding:1.5rem;position:relative;overflow:hidden}
-.about-top .hero-img img.logo{width:96px;height:96px;border-radius:50%;background:#fff;margin:0 auto 1rem}
+.about-top .hero-img img.logo{width:96px;height:96px;border-radius:18px;background:#fff;margin:0 auto 1rem}
 .about-top .hero-img img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tone-list{list-style:none;margin:0;padding:0}
 
@@ -419,13 +424,13 @@ footer .brand .brand-txt small{color:#94A3B8}
 .hero--center .quick{justify-content:center}
 .hero-stats{width:100%;margin-top:1.6rem}
 .stat-card .sico{display:none}
-.hero .stat-card{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff;align-items:center;text-align:center}
-.hero .stat-card .sl{color:#E2E8F0;font-size:.9rem;font-weight:600}
+.hero .stat-card{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-left-width:6px;color:#fff;align-items:center;text-align:center}
+.hero .stat-card .sl{color:#E2E8F0;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .hero .stat-card .sv{color:#fff}
 .hero .stat-card .sv small,.hero .stat-card .sn{color:#CBD5E1;justify-content:center}
 .hero .stat-card.locked .sv{color:#CBD5E1}
 .hero button.stat-card:hover{background:rgba(255,255,255,.16);box-shadow:none}
-.hero .stat-card .sico{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-md);background:#fff;color:var(--ink);margin-bottom:.2rem}
+.hero .stat-card .sico{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-md);background:#fff;color:var(--crimson);margin-bottom:.2rem}
 .hero .stat-card .sico .ico{width:22px;height:22px}
 .hero .hint{color:#CBD5E1;text-align:center}
 
@@ -465,7 +470,7 @@ footer .brand .brand-txt small{color:#94A3B8}
 .kplh-period div{background:#FFFF00;border:1px solid #000;padding:.35cqw .55cqw;font-size:1.65cqw;line-height:1.25;text-align:left;text-transform:uppercase}
 .kplh-period div+div{margin-top:-1px}
 .kplh-logo{justify-self:center;display:flex;flex-direction:column;align-items:center;margin-top:.8cqw;gap:.15cqw}
-.kplh-logo img{width:6cqw;height:6cqw;border-radius:50%;background:#fff;display:block}
+.kplh-logo img{width:6cqw;height:6cqw;border-radius:1.2cqw;background:#fff;display:block}
 .kplh-logo span{font-size:1.5cqw;line-height:1.1}
 .kplh-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.55cqw}
 .kplh-table th,.kplh-table td{border:1px solid #000;padding:.3cqw .5cqw;line-height:1.25;overflow-wrap:anywhere;font-size:1.55cqw;font-weight:700;color:#000;background:#fff;text-align:center;vertical-align:middle}

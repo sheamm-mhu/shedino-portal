@@ -322,27 +322,22 @@
       if (error) failed = true; else rows = data || [];
     }
     const map = new Map((rows || []).map(r => [r.key, r]));
-    const hint = $("#stat-hint");
-    if (!rows) {
-      /* Tanpa akses: satu panel ringkas, bukan deretan kartu kosong bertanda titik */
-      const noPerm = Auth.configured && A && Auth.isApproved(A) && !Auth.can(A, "stats");
-      const msg = failed ? "Data statistik belum tersedia. Pastikan skema database terbaru (supabase/schema.sql) sudah dijalankan."
-        : noPerm ? "Akun Anda tidak memiliki akses ke statistik. Hubungi admin bila Anda memerlukannya."
-        : "Angka " + window.STAT_DEFS.length + " indikator SHE hanya terlihat oleh akun yang sudah disetujui.";
-      $("#stats").innerHTML = `<button class="stat-lock" type="button" ${noPerm || failed ? "disabled" : "data-lock"}><span class="sico">${icon(I.lock)}</span><span>${esc(msg)}</span>${noPerm || failed ? "" : '<b>Masuk</b>'}</button>`;
-      hint.textContent = "";
-      return;
-    }
     $("#stats").innerHTML = window.STAT_DEFS.map(d => {
-      {
+      const tone = "t-" + d.tone;
+      if (rows) {
         const r = map.get(d.key);
         const v = r && r.value !== "" && r.value != null ? r.value : "-";
         const unit = (r && r.unit) || d.unit;
         const meta = [r && r.note ? r.note : "", r && r.updated_at ? "Diperbarui " + fmtDate(r.updated_at.slice(0, 10)) : ""].filter(Boolean).join(" | ");
-        return `<div class="stat-card"><span class="sico">${icon(iconOf(d.icon, I.chart))}</span><span class="sl">${esc(d.label)}</span><span class="sv">${esc(v)}${unit ? `<small>${esc(unit)}</small>` : ""}</span><span class="sn">${esc(meta)}</span></div>`;
+        return `<div class="stat-card ${tone}"><span class="sico">${icon(iconOf(d.icon, I.chart))}</span><span class="sl">${esc(d.label)}</span><span class="sv">${esc(v)}${unit ? `<small>${esc(unit)}</small>` : ""}</span><span class="sn">${esc(meta)}</span></div>`;
       }
+      return `<button class="stat-card locked ${tone}" type="button" data-lock><span class="sico">${icon(iconOf(d.icon, I.chart))}</span><span class="sl">${esc(d.label)}</span><span class="sv" aria-hidden="true">&bull;&bull;&bull;</span><span class="sn">${icon(I.lock)} Masuk untuk melihat</span></button>`;
     }).join("");
-    hint.textContent = "";
+    const hint = $("#stat-hint");
+    if (failed) hint.textContent = "Data statistik belum tersedia. Pastikan skema database terbaru (supabase/schema.sql) sudah dijalankan.";
+    else if (!rows && Auth.configured && !A) hint.textContent = "Masuk dengan akun yang sudah disetujui untuk melihat angka.";
+    else if (!rows && Auth.configured && Auth.isApproved(A) && !Auth.can(A, "stats")) hint.textContent = "Akun Anda tidak memiliki akses ke statistik. Hubungi admin bila Anda memerlukannya.";
+    else hint.textContent = "";
   }
   $("#stats").addEventListener("click", e => { if (e.target.closest("[data-lock]")) ensureAccess("Statistik SHE", "stats"); });
   renderStats();
