@@ -138,7 +138,7 @@ module.exports = async function handler(req, res) {
     out = {
       title: clip(m.title, 150),
       description: clip(m.excerpt, 200) || clip(cfg.tagline, 200) || siteName,
-      image: absUrl(origin, m.image) || origin + "/assets/logo-512.png",
+      image: absUrl(origin, m.image) || origin + "/assets/logo-og.png",
       url: origin + "/s/" + encodeURIComponent(id),
       articleUrl: origin + articlePath,
       siteName,
@@ -148,7 +148,7 @@ module.exports = async function handler(req, res) {
     out = {
       title: siteName + (cfg.tagline ? " | " + cfg.tagline : ""),
       description: clip(cfg.tagline, 200) || siteName,
-      image: origin + "/assets/logo-512.png",
+      image: origin + "/assets/logo-og.png",
       url: origin + "/s/" + encodeURIComponent(id),
       articleUrl: origin + articlePath,
       siteName,

@@ -332,11 +332,29 @@
           <a href="masuk.html" class="login" id="auth-link">Masuk</a>
         </nav></div>`;
       const burger = $("#burger"), nav = $("#nav");
-      burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+      /* Menu ponsel = panel di sisi kanan: tombol Tutup, latar gelap, Esc, dan kunci gulir halaman */
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button"; closeBtn.className = "nav-close"; closeBtn.setAttribute("aria-label", "Tutup menu");
+      closeBtn.innerHTML = 'Tutup <span aria-hidden="true">&#10005;</span>';
+      nav.insertBefore(closeBtn, nav.firstChild);
+      const backdrop = document.createElement("div");
+      backdrop.className = "nav-backdrop"; backdrop.id = "nav-backdrop"; backdrop.setAttribute("aria-hidden", "true");
+      nav.after(backdrop);
+      const setNav = (open, focus) => {
+        nav.classList.toggle("open", open); backdrop.classList.toggle("show", open);
+        document.body.classList.toggle("nav-lock", open);
+        burger.setAttribute("aria-expanded", String(open));
+        if (focus) (open ? closeBtn : burger).focus();
+      };
+      burger.addEventListener("click", () => setNav(!nav.classList.contains("open"), true));
+      closeBtn.addEventListener("click", () => setNav(false, true));
+      backdrop.addEventListener("click", () => setNav(false, true));
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) setNav(false, true); });
+      window.addEventListener("resize", () => { if (window.innerWidth > 900 && nav.classList.contains("open")) setNav(false, false); });
       nav.addEventListener("click", e => {
         const dd = e.target.closest(".dd-btn");
         if (dd) { const box = dd.closest(".dd"), o = box.classList.toggle("open"); dd.setAttribute("aria-expanded", o); return; }
-        if (e.target.closest("a")) { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
+        if (e.target.closest("a")) setNav(false, false);
       });
       document.addEventListener("click", e => { if (!e.target.closest(".dd")) $$(".dd.open").forEach(d => { d.classList.remove("open"); $(".dd-btn", d).setAttribute("aria-expanded", "false"); }); });
       document.addEventListener("keydown", e => { if (e.key === "Escape") $$(".dd.open").forEach(d => { d.classList.remove("open"); $(".dd-btn", d).setAttribute("aria-expanded", "false"); }); });
